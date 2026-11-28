@@ -524,3 +524,10 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 ### Recuperación Calidad v2 (27/11/2026)
 - Ahora lista **todas las tiendas con calificación** (46; Perote no tiene). Filtros: Formato, Tienda, Calificación del último mes (A/B/C/D) y Mostrar (todas, por recuperar o en A/B). "Por recuperar" = C o D en el último mes medido; el grupo del curso sigue siendo el de C o D en octubre (estado contra octubre). Las tiendas que caen a C o D fuera del grupo salen como "Nueva alerta".
 - Debajo de cada mes: colocación y % de meta (historial de incentivos; noviembre al corte). Meses sin créditos medidos: "Sin muestra"; meses sin archivo: "Pendiente".
+
+### Actualización 28/11/2026 (corte viernes 27)
+- Ventas del mes completo revisadas: ningún día anterior cambió (sin cancelaciones). Viernes 27: 20 créditos, $100,300 y 68 solicitudes (miércoles 25: 5, $24,000 y 42). Sábado 28 aún sin cierre: no es corte.
+- Acumulado al 27: $8,598,690 (67.6% de $12,720,000) y 1,405 sueños. SBA $4,570,290 (89.9%), Walmart $2,895,600 (55.4%), Sam’s $1,132,800 (47.0%). Quedan 3 días hábiles (28, 29 y 30).
+- Embudo al 28/11 (9:45): 428 aprobados pendientes del mes ($3,180,890) y 14 de las últimas 72 horas, desde el 25/11 ($126,000), en 9 tiendas. Totales por etapa idénticos a HubSpot.
+- merge_funnel.py acepta la fecha de inicio de las 72 horas: `merge_funnel.py mes.txt 72h.txt <corte> [desde] [index.html]`.
+- Mesa de Riesgos: 23 tiendas en riesgo (21 antes), proyección promedio 49.5%.
