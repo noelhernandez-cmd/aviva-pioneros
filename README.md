@@ -531,3 +531,10 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - Embudo al 28/11 (9:45): 428 aprobados pendientes del mes ($3,180,890) y 14 de las últimas 72 horas, desde el 25/11 ($126,000), en 9 tiendas. Totales por etapa idénticos a HubSpot.
 - merge_funnel.py acepta la fecha de inicio de las 72 horas: `merge_funnel.py mes.txt 72h.txt <corte> [desde] [index.html]`.
 - Mesa de Riesgos: 23 tiendas en riesgo (21 antes), proyección promedio 49.5%.
+
+### Actualización 29/11/2026 (corte sábado 28)
+- Ventas del mes completo revisadas: ningún día anterior cambió. Sábado 28: 30 créditos, $191,500 y 70 solicitudes. Domingo 29 aún sin cierre: no es corte.
+- Acumulado al 28: $8,790,190 (69.1% de $12,720,000) y 1,435 sueños. SBA $4,674,790 (91.9%), Walmart $2,959,600 (56.6%), Sam’s $1,155,800 (48.0%). Quedan 2 días hábiles (29 y 30).
+- Proyección de cierre: plan 74.8%, ritmo reciente 72.1%, lineal 74.9%. SBA 95.7% a 99.5%; Walmart 59.0% a 61.3%; Sam’s 50.9% a 51.9%.
+- Embudo al 29/11 (10:00): 435 aprobados pendientes del mes ($3,226,190) y 14 de las últimas 72 horas, desde el 26/11 ($99,300), en 11 tiendas. Totales por etapa idénticos a HubSpot.
+- Mesa de Riesgos: 24 tiendas en riesgo (23 antes), proyección promedio 50.0%.
