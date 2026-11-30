@@ -551,3 +551,11 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - Causa de la lentitud: `monthCutsNorm` recalculaba el mes completo miles de veces (la gráfica de evolución por tienda llamaba `evoProjAt` ~1,200 veces, cada una repetía el cálculo). Crecía con cada día nuevo cargado.
 - Arreglo: `monthCutsNorm` guarda su resultado por mes (`_MCN_CACHE`). MONTH_CUTS no cambia en tiempo de ejecución. Mesa de Riesgos pasó de ~28.9 s a ~0.7 s en la simulación; Evolución histórica de 2.4 s a 0.4 s; Recuperación Calidad de 2.1 s a 0.2 s. Salida idéntica en todas las vistas (huella de texto antes y después).
 - Pendiente opcional: comprimir las 21 imágenes embebidas (~536 KB de 1.56 MB) para acelerar la primera carga.
+
+### Cambios del equipo (30/11/2026)
+- Ixmiquilpan Cardonal (0276, SBA): baja el 27/11; ingresa Alfredo Eslava Hernandez el 28/11 (antes Growth Partner). Se actualizó STORE_MASTER (nombre e ingreso) y el movimiento de la tienda.
+- Vacantes en Noviembre: Los Pinos (0408, desde 12/11), Alfredo del Mazo (0445, desde 16/11) y Jorobas (0449, desde 24/11; fecha exacta por confirmar, última actividad 23/11). Reglas en `vacantFromMonth()`.
+- Programados: Comitán (0410, baja el 01/12; vacante a partir de diciembre) y Tecámac WM (0448, ingresa Rafael Cesar Rueda Zavala el 01/12; el promotor actual lo capacita y pasa a Aviva tu Negocio). Pendiente: Atlixco (0414), renuncia presentada; continúa en tienda hasta tener reemplazo.
+- La pestaña Vacantes ahora se arma sola con las tiendas vacantes del mes y muestra el panel "Cambios del equipo" con la agenda de ingreso de Tecámac WM (`AVIVA_TEAM_CHANGES`, `AVIVA_ONBOARDING_0448`).
+- No se registran motivos de baja en el sitio ni en este repositorio (el sitio es público).
+- Pendiente al 01/12: cambiar el nombre en STORE_MASTER de 0448 (Rafael Cesar Rueda Zavala) y activar la vacante de 0410.
