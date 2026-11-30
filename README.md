@@ -559,3 +559,10 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - La pestaña Vacantes ahora se arma sola con las tiendas vacantes del mes y muestra el panel "Cambios del equipo" con la agenda de ingreso de Tecámac WM (`AVIVA_TEAM_CHANGES`, `AVIVA_ONBOARDING_0448`).
 - No se registran motivos de baja en el sitio ni en este repositorio (el sitio es público).
 - Pendiente al 01/12: cambiar el nombre en STORE_MASTER de 0448 (Rafael Cesar Rueda Zavala) y activar la vacante de 0410.
+
+### Pestaña "12 · Kioscos · mes actual" (30/11/2026)
+- Vista del avance de cada kiosco al corte vigente. Arriba: totales y, por formato, KPIs (colocación total, % de avance, solicitudes, proyección, productividad promedio y colocación promedio por día), barra por nivel (0 a 79%, 80% a 100%, 101% o más) y frase lista para compartir ("Hoy en el equipo de X somos N tiendas, n operando…"). Los chips de nivel filtran las fichas.
+- Clasificación por **proyección al cierre** (plan) o por **avance actual** (selector). "100% o más" cuenta el porcentaje redondeado ≥ 100. Perote (cobertura EFI) no tiene meta: no entra a los niveles. Las vacantes aparecen atenuadas y no cuentan como "operando".
+- Fichas de 3 por fila con el estilo de las fichas por formato: avance, colocación, sueños y ticket, solicitudes, productividad (solicitudes por día), colocación por día, proyección, brecha y "qué necesita". Botones: ↓ PNG (html2canvas, igual que las demás fichas), ⛶ Ampliar (con gráfica diaria y embudo; Esc cierra) y 📋 Copiar mensaje de avance (tono según nivel).
+- Filtros: formato, tienda (ignora el nivel si se elige una), nivel, base de clasificación y orden. Metas de formato desde `FORMAL_MONTH_GOALS`.
+- Nota: el detalle de sueños y solicitudes diarias existe desde noviembre 2026.
