@@ -538,3 +538,10 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - Proyección de cierre: plan 74.8%, ritmo reciente 72.1%, lineal 74.9%. SBA 95.7% a 99.5%; Walmart 59.0% a 61.3%; Sam’s 50.9% a 51.9%.
 - Embudo al 29/11 (10:00): 435 aprobados pendientes del mes ($3,226,190) y 14 de las últimas 72 horas, desde el 26/11 ($99,300), en 11 tiendas. Totales por etapa idénticos a HubSpot.
 - Mesa de Riesgos: 24 tiendas en riesgo (23 antes), proyección promedio 50.0%.
+
+### Actualización 30/11/2026 (corte domingo 29, último día del mes)
+- Ventas del mes completo revisadas: ningún día anterior cambió. Domingo 29: 24 créditos, $163,500 y 89 solicitudes (todos los créditos del día nacieron el mismo día, sin recuperados). Lunes 30 (Cyber Monday, último día) aún sin cierre: no es corte.
+- Acumulado al 29: $8,953,690 (70.4% de $12,720,000) y 1,459 sueños. SBA $4,789,790 (94.2%), Walmart $2,985,100 (57.1%), Sam’s $1,178,800 (48.9%). Para el 100% hoy faltan $295,210 en SBA, $2,239,900 en Walmart y $1,231,200 en Sam’s.
+- Proyección de cierre (1 día restante): plan 72.7%, ritmo reciente 71.4%. SBA 95.6% a 97.3%; Walmart 57.8% a 59.0%; Sam’s 49.9% a 50.5%.
+- Embudo al 30/11 (9:00): 444 aprobados pendientes del mes ($3,295,190) y 23 de las últimas 72 horas, desde el 27/11 ($168,300), en 15 tiendas. Totales por etapa idénticos a HubSpot.
+- Mesa de Riesgos: 26 tiendas en riesgo (24 antes), proyección promedio 51.2%.
