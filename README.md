@@ -546,3 +546,8 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - Embudo al 30/11 (9:00): 444 aprobados pendientes del mes ($3,295,190) y 23 de las últimas 72 horas, desde el 27/11 ($168,300), en 15 tiendas. Totales por etapa idénticos a HubSpot.
 - Mesa de Riesgos: 26 tiendas en riesgo (24 antes), proyección promedio 51.2%.
 - 30/11: corregido el apellido de la pionera de Chalco: Karla Lizbeth García Jara (antes figuraba Gracia).
+
+### Rendimiento (30/11/2026)
+- Causa de la lentitud: `monthCutsNorm` recalculaba el mes completo miles de veces (la gráfica de evolución por tienda llamaba `evoProjAt` ~1,200 veces, cada una repetía el cálculo). Crecía con cada día nuevo cargado.
+- Arreglo: `monthCutsNorm` guarda su resultado por mes (`_MCN_CACHE`). MONTH_CUTS no cambia en tiempo de ejecución. Mesa de Riesgos pasó de ~28.9 s a ~0.7 s en la simulación; Evolución histórica de 2.4 s a 0.4 s; Recuperación Calidad de 2.1 s a 0.2 s. Salida idéntica en todas las vistas (huella de texto antes y después).
+- Pendiente opcional: comprimir las 21 imágenes embebidas (~536 KB de 1.56 MB) para acelerar la primera carga.
