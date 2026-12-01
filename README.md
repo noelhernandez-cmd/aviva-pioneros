@@ -591,3 +591,7 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - Teziutlán (SBA, nueva tienda) se activa el 02/12/2026. Registrada en `AVIVA_TEAM_CHANGES` como programada, sin código de kiosco todavía: se agrega a `STORE_MASTER` cuando se tenga el código y el pionero.
 - Perote Estadio (0496) sigue con cobertura EFI; se busca pionero para su estadía permanente (registrado como pendiente).
 - Teziutlán: código de kiosco 1143, la cubre Ruben Armando Alvarez Mendoza, activación 02/12/2026. Pendiente para el arranque de diciembre: agregar a `STORE_MASTER` la fila `["1143","Puebla","SBA","","Teziutlán","2026-12-02","Ruben Armando Alvarez Mendoza"]` junto con su meta (no se agrega antes para no mostrar una tienda en ceros dentro de los números de noviembre; el tablero no distingue tiendas futuras). Agregar también la etiqueta del kiosco en la consulta de HubSpot/CRM Aviva cuando se conozca.
+
+### Desarrollo y Crecimiento del Canal: nombres de columnas (01/12/2026)
+- "% de la meta" en las tablas de olas se calculaba contra `BRAIN_META_REF` (meta de referencia por formato y tienda: Walmart $125,000, SBA $120,000, Sam’s $100,000), no contra la meta real de cada tienda ni contra su ola. Se renombró a "% de la meta de referencia" (con nota emergente) y "Diferencia vs ola" a "% vs promedio de su ola".
+- Pendiente de revisar: la referencia es menor que las metas reales actuales; el promedio de la ola excluye meses con venta en cero (vacantes), lo que lo sobrestima; las olas de una sola tienda se comparan contra sí mismas.
