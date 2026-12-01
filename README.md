@@ -581,3 +581,8 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - Cierre de noviembre cargado desde HubSpot (corte 30/11): lunes 30 = 28 créditos, $177,890 y 81 solicitudes. Mes completo: $9,131,580 (71.8% de $12,720,000), 1,487 sueños y 4,212 solicitudes. SBA $4,887,990 (96.1%), Walmart $3,026,790 (57.9%), Sam’s $1,216,800 (50.5%). Frente a octubre (archivo de incentivos): +48%. 1,000 sueños alcanzados el 15/11; Buen Fin (13 al 17/11) = 38% del mes.
 - Aprobados al cierre del mes (etapas): 452 pendientes ($3.38 MM); 4 recuperados del 27 al 30/11 ($21,700). El embudo por tienda sigue con corte del 30/11 a las 9:00.
 - Deck del Kick Off de diciembre: generador en `tools/kickoff` (pptxgenjs; datos en `data/deck_data.json` y `data/deck_extra.json`).
+
+### Actualización 01/12/2026 (10:11): embudo y etiqueta de actualización
+- Embudo de aprobados recalculado con corte 01/12 (cohorte de solicitudes creadas en noviembre; ventana reciente desde el 28/11): 451 pendientes del mes ($3,369,190) y 29 recientes ($229,300). Se reconstruyó `tools/merge_funnel.py`: tasa = aprobados / (aprobados + rechazados); aprobados = todas las etapas salvo Rechazado y Renovación enviada; desembolsados y venta = Desembolso + Pagado; pendientes = Aprobado, Carga de documentos, Documentos verificados, Preparando desembolso y Error en desembolso.
+- Nueva etiqueta visible en el encabezado de Métricas operativas ("Actualizado el …") para confirmar de un vistazo qué versión se está viendo. Se edita en cada actualización (`id="dataStamp"`).
+- Ventas y solicitudes siguen en el cierre de noviembre (corte 30/11). Los cambios de equipo del 01/12 (Rafael en Tecámac WM) se aplican a STORE_MASTER cuando Marco Tulio termine de capacitarlo.
