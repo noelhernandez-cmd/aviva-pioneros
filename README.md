@@ -586,3 +586,7 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - Embudo de aprobados recalculado con corte 01/12 (cohorte de solicitudes creadas en noviembre; ventana reciente desde el 28/11): 451 pendientes del mes ($3,369,190) y 29 recientes ($229,300). Se reconstruyó `tools/merge_funnel.py`: tasa = aprobados / (aprobados + rechazados); aprobados = todas las etapas salvo Rechazado y Renovación enviada; desembolsados y venta = Desembolso + Pagado; pendientes = Aprobado, Carga de documentos, Documentos verificados, Preparando desembolso y Error en desembolso.
 - Nueva etiqueta visible en el encabezado de Métricas operativas ("Actualizado el …") para confirmar de un vistazo qué versión se está viendo. Se edita en cada actualización (`id="dataStamp"`).
 - Ventas y solicitudes siguen en el cierre de noviembre (corte 30/11). Los cambios de equipo del 01/12 (Rafael en Tecámac WM) se aplican a STORE_MASTER cuando Marco Tulio termine de capacitarlo.
+
+### Teziutlán y Perote Estadio (01/12/2026)
+- Teziutlán (SBA, nueva tienda) se activa el 02/12/2026. Registrada en `AVIVA_TEAM_CHANGES` como programada, sin código de kiosco todavía: se agrega a `STORE_MASTER` cuando se tenga el código y el pionero.
+- Perote Estadio (0496) sigue con cobertura EFI; se busca pionero para su estadía permanente (registrado como pendiente).
