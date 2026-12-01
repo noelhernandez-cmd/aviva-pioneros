@@ -590,3 +590,4 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 ### Teziutlán y Perote Estadio (01/12/2026)
 - Teziutlán (SBA, nueva tienda) se activa el 02/12/2026. Registrada en `AVIVA_TEAM_CHANGES` como programada, sin código de kiosco todavía: se agrega a `STORE_MASTER` cuando se tenga el código y el pionero.
 - Perote Estadio (0496) sigue con cobertura EFI; se busca pionero para su estadía permanente (registrado como pendiente).
+- Teziutlán: código de kiosco 1143, la cubre Ruben Armando Alvarez Mendoza, activación 02/12/2026. Pendiente para el arranque de diciembre: agregar a `STORE_MASTER` la fila `["1143","Puebla","SBA","","Teziutlán","2026-12-02","Ruben Armando Alvarez Mendoza"]` junto con su meta (no se agrega antes para no mostrar una tienda en ceros dentro de los números de noviembre; el tablero no distingue tiendas futuras). Agregar también la etiqueta del kiosco en la consulta de HubSpot/CRM Aviva cuando se conozca.
