@@ -570,3 +570,9 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 ### Kioscos · mes actual v2 (30/11/2026)
 - Las fichas en cuadrícula pasaron a **lista + tarjeta**: a la izquierda una lista compacta (kiosco, avance, proyección, colocación, solicitudes y sueños; se ordena tocando los encabezados) y a la derecha la tarjeta del kiosco seleccionado, con ↓ PNG, ⛶ Ampliar y mensaje de avance. La tarjeta muestra de inicio la gráfica diaria y el embudo.
 - **Todos los filtros afectan todo**: con un formato seleccionado se ve solo el resumen y la lista de ese formato (sin la barra de total de los 3); con una tienda seleccionada se ve solo esa tienda y su tarjeta; el nivel filtra la lista. Elegir una tienda ignora el filtro de nivel.
+
+### Kioscos: niveles acumulados y simulación de bono (30/11/2026)
+- Nuevos niveles: "80% o más" y "100% o más" (selector Nivel y chips del resumen). Todos los niveles se calculan con el valor a 1 decimal, igual que se muestra (bajo < 80.0; medio 80.0 a 100.9; alto ≥ 101.0).
+- **Simulación de bono** (panel arriba y columna "Bono" en la lista, filtro "Bono (simulación)" y bloque en la tarjeta): llegar al 80% o más de la meta (según proyección al cierre o avance actual) y calidad buena. Se usa el esquema `INCENTIVE_SCHEME_2026` del tablero: calidad A ×1.15, B ×1, C ×0.6 (bono reducido), D ×0 (sin bono), y porcentaje por categoría y tramo. Calidad = última calificación disponible en `QUALITY_HISTORY_2026` (hoy octubre; se actualiza sola al cargar noviembre). No incluye el candado de solicitudes.
+- Casos "por confirmar" (`KIO_REVIEW`): Ixmiquilpan Cardonal (cambio de pionero el 28/11), Atlixco (renuncia presentada) y Comitán (baja el 01/12).
+- Resultado al corte del 29/11: proyección, 12 tiendas con bono completo, 2 reducido (C), 1 sin bono por calidad (D), 2 por confirmar y 26 por debajo del 80% (43 con meta; estimado MX$ 92,451). Con el avance actual: 11 completo.
