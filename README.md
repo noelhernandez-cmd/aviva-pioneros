@@ -576,3 +576,8 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - **Simulación de bono** (panel arriba y columna "Bono" en la lista, filtro "Bono (simulación)" y bloque en la tarjeta): llegar al 80% o más de la meta (según proyección al cierre o avance actual) y calidad buena. Se usa el esquema `INCENTIVE_SCHEME_2026` del tablero: calidad A ×1.15, B ×1, C ×0.6 (bono reducido), D ×0 (sin bono), y porcentaje por categoría y tramo. Calidad = última calificación disponible en `QUALITY_HISTORY_2026` (hoy octubre; se actualiza sola al cargar noviembre). No incluye el candado de solicitudes.
 - Casos "por confirmar" (`KIO_REVIEW`): Ixmiquilpan Cardonal (cambio de pionero el 28/11), Atlixco (renuncia presentada) y Comitán (baja el 01/12).
 - Resultado al corte del 29/11: proyección, 12 tiendas con bono completo, 2 reducido (C), 1 sin bono por calidad (D), 2 por confirmar y 26 por debajo del 80% (43 con meta; estimado MX$ 92,451). Con el avance actual: 11 completo.
+
+### Cierre de noviembre y Kick Off (01/12/2026)
+- Cierre de noviembre cargado desde HubSpot (corte 30/11): lunes 30 = 28 créditos, $177,890 y 81 solicitudes. Mes completo: $9,131,580 (71.8% de $12,720,000), 1,487 sueños y 4,212 solicitudes. SBA $4,887,990 (96.1%), Walmart $3,026,790 (57.9%), Sam’s $1,216,800 (50.5%). Frente a octubre (archivo de incentivos): +48%. 1,000 sueños alcanzados el 15/11; Buen Fin (13 al 17/11) = 38% del mes.
+- Aprobados al cierre del mes (etapas): 452 pendientes ($3.38 MM); 4 recuperados del 27 al 30/11 ($21,700). El embudo por tienda sigue con corte del 30/11 a las 9:00.
+- Deck del Kick Off de diciembre: generador en `tools/kickoff` (pptxgenjs; datos en `data/deck_data.json` y `data/deck_extra.json`).
