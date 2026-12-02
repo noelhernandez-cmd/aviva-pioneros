@@ -595,3 +595,6 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 ### Desarrollo y Crecimiento del Canal: nombres de columnas (01/12/2026)
 - "% de la meta" en las tablas de olas se calculaba contra `BRAIN_META_REF` (meta de referencia por formato y tienda: Walmart $125,000, SBA $120,000, Sam’s $100,000), no contra la meta real de cada tienda ni contra su ola. Se renombró a "% de la meta de referencia" (con nota emergente) y "Diferencia vs ola" a "% vs promedio de su ola".
 - Pendiente de revisar: la referencia es menor que las metas reales actuales; el promedio de la ola excluye meses con venta en cero (vacantes), lo que lo sobrestima; las olas de una sola tienda se comparan contra sí mismas.
+
+### Scripts de carga de HubSpot guardados en el repositorio (02/12/2026)
+- `tools/hub_apply.py`, `tools/merge_funnel.py`, `tools/consultas_hubspot.sql` y `tools/LEEME_Procedimiento.md` (receta completa: reglas, consultas, parche JSON, embudo y trampas). Antes vivían fuera del repositorio y se perdieron en un reinicio del entorno; `hub_apply.py` se reconstruyó y se validó: al reaplicar un parche vacío, los 23 cortes de noviembre y las 4 tablas diarias salen idénticos.
