@@ -59,6 +59,10 @@ def main():
     a = s.index('const STORE_MASTER=') + len('const STORE_MASTER=')
     master, _ = json.JSONDecoder().raw_decode(s[a:])
     for x in master: fmt[x[0]] = x[2]
+    mx = re.search(r'var STORE_MASTER_EXTRA=', s)
+    if mx:
+        extra, _ = json.JSONDecoder().raw_decode(s[mx.end():])
+        for x in extra: fmt[x[0]] = x[2]
     ma = s.index('const MONTH_CUTS={'); mb = s.index("'%s':[" % mk, ma)
     # lista de cortes existentes del mes
     lst_start = mb + len("'%s':" % mk)

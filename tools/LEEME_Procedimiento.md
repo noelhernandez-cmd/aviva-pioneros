@@ -44,3 +44,8 @@ Fila por kiosco = `[tasa de aprobación, aprobados, desembolsados, venta, recien
 
 ## 5. Para el cambio al CRM Aviva
 Hay que conseguir, en la nueva fuente, el equivalente de: **kiosco** (con su código de 4 dígitos), **fecha de creación** de la solicitud, **fecha y hora de desembolso**, **monto**, **etapa** (las 10 de arriba), **marca de renovación** y **pipeline**. Con eso solo cambian las consultas; el resto del proceso se queda igual.
+
+## Nota de diciembre
+- Teziutlán es el kiosco `#0486 - TEZ SBA` (ya entra en el filtro porque trae `SBA`): son 48 kioscos desde diciembre.
+- `hub_apply.py` también lee `STORE_MASTER_EXTRA` para saber el formato de tiendas nuevas.
+- Si el mes no existe en `MONTH_CUTS`, agregar `'AAAA-MM':[]` antes de correr `hub_apply.py`.
