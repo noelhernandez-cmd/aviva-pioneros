@@ -608,3 +608,10 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - **Corrección en Metas por formato**: la fecha de ingreso (y cobertura/meta capturadas) ya no se pisan con los valores por defecto del mes. Al capturar una fecha, la tienda pasa a “Ingreso durante el mes”, los días laborables se recalculan y la **meta se prorratea** (meta completa × días laborables restantes ÷ días laborables del mes, redondeada a $5,000). La pestaña General toma esa meta; la formal no cambia. Ejemplo: Atlixco con ingreso el 10/dic = 17 de 25 días → $65,000.
 - Fichas de meta (General/Global): en cierre de mes dicen “¿Qué nos faltó…?” y las solicitudes/ventas por tienda y día salen de la meta, el ticket y la conversión de los últimos 3 meses.
 - Datos cargados: 1 dic (12 créditos · $48,100 · 63 solicitudes) y 2 dic (23 · $126,300 · 75). Mes vigente: diciembre.
+
+## Incentivos y calidad de noviembre 2026 (6/12/2026)
+- Fuente: `Incentivos_Noviembre_2026___Aviva_tu_Compra.xlsx` (45 tiendas). Cargado a `INCENTIVE_HISTORY_2026[...].nov` (incluye `rr/rg/rx` = tasa de renovación, calificación y multiplicador; `bo` = bono mensual) y `QUALITY_INC_2026[código].nov` = [FPD, completados, calif., mult.].
+- % de meta del archivo es sobre Meta Ajustada (80% de la meta); la Matriz usa venta/meta completa para noviembre.
+- No hay archivo de riesgo de noviembre: `QUALITY_HISTORY_2026` no tiene `nov`; la calidad de nov sale del archivo de incentivos (`qIncFor`, `kioGrade`, `mxQuality` priorizan nov).
+- Vistas conectadas: Desempeño (columna Noviembre y resumen), Prioridad de contratación, Matriz (chip Noviembre, promedio, calificaciones ago–nov), Recuperación de calidad (`qrSales`).
+- Sin columna de Premio Ligas en noviembre.
