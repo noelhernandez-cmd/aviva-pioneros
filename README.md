@@ -615,3 +615,6 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - No hay archivo de riesgo de noviembre: `QUALITY_HISTORY_2026` no tiene `nov`; la calidad de nov sale del archivo de incentivos (`qIncFor`, `kioGrade`, `mxQuality` priorizan nov).
 - Vistas conectadas: Desempeño (columna Noviembre y resumen), Prioridad de contratación, Matriz (chip Noviembre, promedio, calificaciones ago–nov), Recuperación de calidad (`qrSales`).
 - Sin columna de Premio Ligas en noviembre.
+
+## 7/12/2026 · Los Pinos Zaragoza (0408) cubierta
+- Ingresa **Lucero Pérez López** el 06/12/2026 (primer día en tienda). Vacante desde el 12/11 (baja de Esteban Huerta). Se agrega a `coverageOverrides` (`startDate 2026-12-06`), `STORE_MASTER` y `AVIVA_TEAM_CHANGES`; `metricCoverageState` ya no la marca vacante desde diciembre (noviembre sigue como vacante). Días vacante: 24.
