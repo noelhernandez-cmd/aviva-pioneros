@@ -133,14 +133,19 @@ background:radial-gradient(circle at 86% 22%,rgba(255,226,120,.95) 0,rgba(255,20
 @media(max-width:600px){.access-summary{grid-template-columns:1fr}.access-row{grid-template-columns:1fr}}
 </style><script>
 /* Descargas dentro del visor de artefactos: el visor no permite <a download>; se usa la capacidad "downloads".
+   Si no está disponible o falla, se muestra la imagen en una ventana para guardarla a mano (clic derecho / mantener presionado).
    Fuera del visor (GitHub Pages, archivo local) se conserva la descarga normal. */
 (function(){var oc=HTMLAnchorElement.prototype.click;
 function toBlob(u){var m=/^data:([^;,]*)(;base64)?,(.*)$/.exec(u);if(!m)return null;var bin=m[2]?atob(m[3]):decodeURIComponent(m[3]),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m[1]||'application/octet-stream'})}
+function showManual(name,blob,href){var old=document.getElementById('avDlManual');if(old)old.remove();var url=/^data:|^blob:/.test(href)?href:URL.createObjectURL(blob),w=document.createElement('div');w.id='avDlManual';w.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(7,71,57,.92);overflow:auto;padding:18px;text-align:center';
+ var t=document.createElement('div');t.style.cssText='color:#fff;font:700 15px Arial,sans-serif;margin-bottom:12px';t.textContent='Guarda la imagen: clic derecho → "Guardar imagen como…" (en celular, mantén presionado). '+name;var x=document.createElement('button');x.type='button';x.textContent='Cerrar';x.style.cssText='margin-left:12px;padding:6px 14px;border-radius:8px;border:0;font-weight:800;background:#16b877;color:#053f32';x.onclick=function(){w.remove()};t.appendChild(x);
+ var im=document.createElement('img');im.src=url;im.alt=name;im.style.cssText='max-width:100%;height:auto;border-radius:12px;background:#fff';w.appendChild(t);w.appendChild(im);document.body.appendChild(w)}
 HTMLAnchorElement.prototype.click=function(){var self=this;
  if(self.download&&/^(data|blob):/.test(self.href)&&window.claude&&typeof window.claude.use==='function'){
-  var go=function(blob){window.claude.use('downloads').then(function(d){if(!d){return oc.call(self)}return d.save({filename:self.download,data:blob})}).catch(function(e){if(e&&e.code==='declined')return;console.error(e);alert('No fue posible guardar el archivo'+(e&&e.code?' ('+e.code+')':'')+'. Intenta de nuevo.')})};
-  if(/^data:/.test(self.href)){var b=toBlob(self.href);if(b)return go(b)}
-  else{return fetch(self.href).then(function(r){return r.blob()}).then(go).catch(function(){oc.call(self)})}
+  var name=self.download,href=self.href;
+  var go=function(blob){window.claude.use('downloads').then(function(d){if(!d){showManual(name,blob,href);return}return d.save({filename:name,data:blob})}).catch(function(e){if(e&&e.code==='declined')return;console.error(e);showManual(name,blob,href)})};
+  if(/^data:/.test(href)){var b=toBlob(href);if(b)return go(b)}
+  else{return fetch(href).then(function(r){return r.blob()}).then(go).catch(function(){oc.call(self)})}
  }
  return oc.call(self)}})();
 </script>
