@@ -117,3 +117,5 @@ i.r{background:#16b877}i.p{background:#E0A800}i.c{background:#e5484d}
 .ttr-kc-pr em{font-style:normal;font-size:12px;color:#7a5600;font-weight:700}
 .ttr-kc-f span.warn{color:#b42318}.ttr-kc-f span.warn b{color:#b42318}
 .ttr-kc-f span{white-space:nowrap}
+.ttr-winrow{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:14px}.ttr-winrow .ttr-win{margin:0}
+.ttr-red{color:#b42318;font-weight:800}
