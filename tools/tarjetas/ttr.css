@@ -28,3 +28,24 @@ th.ttr-sort button span{font-size:9px;color:#9fb1aa}
 th.ttr-sort.on button{color:#074739}
 th.ttr-sort.on button span{color:#026149}
 th.ttr-sort button:focus-visible{outline:2px solid #026149;outline-offset:2px;border-radius:3px}
+.ttr-rec th,.ttr-rec td{white-space:nowrap;vertical-align:top}
+.ttr-rec .ttr-rh{position:sticky;left:0;z-index:1;background:#fff;text-align:left;min-width:190px;box-shadow:1px 0 0 #e3eeea}
+.ttr-rec thead .ttr-rh{z-index:2}
+.ttr-rec .ttr-rh small{display:block;font-weight:500;color:#5B6E68;font-size:11.5px;margin-top:2px;white-space:normal;text-transform:none;letter-spacing:0}
+.ttr-rec .ttr-rh button{all:unset;cursor:pointer;font-weight:800;color:#074739;display:inline-flex;gap:6px;align-items:center}
+.ttr-rec .ttr-rh button span{color:#026149;font-size:11px;width:10px}
+.ttr-rec .ttr-rh button:focus-visible{outline:2px solid #026149;outline-offset:2px;border-radius:3px}
+.ttr-rec td.ttr-rc{min-width:96px}
+.ttr-rec td.ttr-rc b{display:block;font-size:15px;color:#074739}
+.ttr-rec td.ttr-rc b.big{font-size:18px}
+.ttr-rec td.ttr-rc small{display:block;font-size:11px;color:#66756f;margin-top:1px}
+.ttr-rec td.ttr-rc small.up{color:#026149;font-weight:700}
+.ttr-rec .ttr-pc{background:#fffaeb}
+.ttr-rec .ttr-lc{box-shadow:inset 2px 0 0 #E0A100}
+.ttr-rec thead th small{display:block;font-size:10px;color:#9a6b00;text-transform:none;letter-spacing:0}
+.ttr-rec thead th em{display:block;font-style:normal;color:#9a6b00;font-size:10px}
+.ttr-rec tr.tot .ttr-rh,.ttr-rec tr.tot td{background:#f3faf6}
+.ttr-rec tr.tot td.ttr-pc{background:#fbf3d9}
+.ttr-rec tr.fmt .ttr-rh,.ttr-rec tr.fmt td{border-top:1px solid #cfe8dc}
+.ttr-rec tr.kio .ttr-rh{padding-left:26px;font-weight:600}
+.ttr-rec .ttr-na{color:#b7c4bf}

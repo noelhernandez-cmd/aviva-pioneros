@@ -645,3 +645,8 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - Nueva tarjeta en el filtro del Tactical Weekly Report: arranque el 16/12/2026 en los mismos 18 kioscos, revisión final el 21/12/2026 (`TTR_LAUNCH`, `TTR_REVIEW`, `TTR_OFFICIAL`).
 - Mide solicitudes por recomendación: fuente (`source`) «Recomendación (Alguien que conozco me recomendó)» o «Referencia Cliente». Datos por kiosco y semana en `tools/tarjetas/funnel/ref.tsv`, cargados como `TTR_REF` (consulta: `SELECT kiosco, DATE_TRUNC(createdate,'WEEK'), source, COUNT(*)` con `source LIKE '%ecomend%' OR source LIKE '%eferencia%'`).
 - Secciones: indicadores antes/después del arranque, semana con semana y tabla por kiosco ordenable.
+
+### Actualización 14/12/2026 · Recuperados por formato y kiosco; sin tasa de aprobación
+- Impacto de la semana y la gráfica de evolución ya no muestran la tasa de aprobación: solo conversión (desembolsados ÷ aprobados).
+- **La Cosecha · ¿a cuántos recuperamos?** es ahora una matriz: filas por formato que se despliegan en kioscos, columnas por semana (se desliza), celda = recuperados y % de los pendientes de la semana; última columna, pendientes hoy.
+- Datos: `tools/cosecha/weekly/deals.tsv` (kiosco, fecha de creación, fecha de cierre, etapa, monto; sin datos de clientes) de los 18 kioscos desde el 1 nov. `build.py` genera `rec_weekly.json`, que `apply.py` carga como `TTR_RECW`.
