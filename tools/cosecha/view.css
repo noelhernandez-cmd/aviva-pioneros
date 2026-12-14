@@ -1,0 +1,38 @@
+#metricCosechaView .cs-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 16px}
+#metricCosechaView .cs-kpi{background:#fff;border:1px solid #dceae7;border-radius:15px;padding:14px 16px}
+#metricCosechaView .cs-kpi b{display:block;font:800 24px Fustat,Arial,sans-serif;color:#074739}
+#metricCosechaView .cs-kpi span{font-size:12px;color:#66756f;display:block;margin-top:2px;line-height:1.4}
+#metricCosechaView .cs-kpi.bad b{color:#b42318}#metricCosechaView .cs-kpi.mid b{color:#b76e00}#metricCosechaView .cs-kpi.ok b{color:#026149}
+#metricCosechaView .cs-read{background:#f3faf6;border:1px solid #cfe8dc;border-radius:15px;padding:14px 18px;margin-bottom:16px}
+#metricCosechaView .cs-read h4{margin:0 0 6px;font:800 14px Fustat,Arial,sans-serif;color:#074739}
+#metricCosechaView .cs-read ul{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:#243b34}
+#metricCosechaView .cs-sec{background:#fff;border:1px solid #dceae7;border-radius:15px;padding:16px 18px;margin-bottom:16px}
+#metricCosechaView .cs-sec h4{margin:0 0 4px;font:800 15px Fustat,Arial,sans-serif;color:#074739}
+#metricCosechaView .cs-sec .sub{font-size:12px;color:#66756f;margin:0 0 12px;line-height:1.5}
+#metricCosechaView .cs-two{display:grid;grid-template-columns:minmax(280px,1fr) minmax(280px,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:900px){#metricCosechaView .cs-two{grid-template-columns:1fr}}
+#metricCosechaView .cs-two .cs-sec{margin-bottom:0}
+#metricCosechaView .cs-bar{display:grid;grid-template-columns:64px 1fr 56px;align-items:center;gap:8px;font-size:12px;margin:5px 0}
+#metricCosechaView .cs-bar i{display:block;position:relative;height:14px;background:#eef4f2;border-radius:7px}
+#metricCosechaView .cs-bar i u{position:absolute;left:0;top:0;bottom:0;background:#16b877;border-radius:7px;text-decoration:none}
+#metricCosechaView .cs-bar i s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#b42318;text-decoration:none}
+#metricCosechaView .cs-bar b{text-align:right;color:#074739}
+#metricCosechaView .cs-scn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:12px;color:#4f625b}
+#metricCosechaView .cs-scn button{border:1px solid #cfe0db;background:#fff;color:#074739;border-radius:999px;padding:5px 12px;font:700 12px Arial,sans-serif;cursor:pointer}
+#metricCosechaView .cs-scn button.on{background:#074739;color:#fff;border-color:#074739}
+#metricCosechaView .cs-wrap{overflow-x:auto}
+#metricCosechaView table.cs{width:100%;border-collapse:collapse;font-size:12.5px;min-width:1180px}
+#metricCosechaView table.cs.sm{min-width:620px}
+#metricCosechaView table.cs th{text-align:left;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:#66756f;padding:7px 7px;border-bottom:1px solid #dceae7;white-space:nowrap;vertical-align:bottom}
+#metricCosechaView table.cs td{padding:8px 7px;border-bottom:1px solid #eef4f2;vertical-align:middle}
+#metricCosechaView table.cs .n{text-align:right;white-space:nowrap}
+#metricCosechaView table.cs th.n{text-align:right}
+#metricCosechaView table.cs th.g,#metricCosechaView table.cs td.g{border-left:2px solid #dceae7}
+#metricCosechaView table.cs td small{display:block;color:#8a9893;font-size:10.5px;line-height:1.3}
+#metricCosechaView table.cs tr.sep td{background:#f3f6f5;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#66756f;padding:6px 7px;font-weight:800}
+#metricCosechaView table.cs tr.tot td{background:#f3faf6;font-weight:800;border-top:2px solid #cfe8dc}
+#metricCosechaView .cs-chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+#metricCosechaView .cs-chip.ok{background:#e1fceb;color:#026149}#metricCosechaView .cs-chip.mid{background:#fff1e0;color:#b76e00}#metricCosechaView .cs-chip.low{background:#fbe7e9;color:#b42318}#metricCosechaView .cs-chip.na{background:#eef4f2;color:#66756f}
+#metricCosechaView .cs-up{color:#026149;font-weight:700}#metricCosechaView .cs-dn{color:#b42318;font-weight:700}
+#metricCosechaView .cs-note{font-size:12px;color:#66756f;line-height:1.55;margin-top:10px}
+#metricCosechaView .cs-svg{width:100%;height:auto;display:block}
