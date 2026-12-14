@@ -40,6 +40,9 @@ fun+='var TTR_REF='+json.dumps({w:dict(v) for w,v in sorted(R.items())},separato
 fp=os.path.join(here,'..','cosecha','weekly','deals.json')
 if os.path.exists(fp):
     fun+='var TTR_CSD='+open(fp,encoding='utf-8').read().strip()+';\n'
+fp=os.path.join(here,'..','cosecha','weekly','recovered.json')
+if os.path.exists(fp):
+    fun+='var TTR_RECL='+open(fp,encoding='utf-8').read().strip()+';\n'
 js=js.replace('/*TTR_START*/','/*TTR_START*/\n'+fun,1)
 script='<script>'+js+'</script>'
 if '/*TTR_START*/' in s:
