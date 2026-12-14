@@ -1,0 +1,6 @@
+<div id="metricIncubacionView" class="metric-view" style="display:none">
+ <div class="brain-head"><div class="brain-eyebrow">GESTIÓN COMERCIAL · NUEVOS INGRESOS</div><h2>🌱 INCUBACIÓN</h2><p id="incSub"></p></div>
+ <div class="coverage-toolbar" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><label>ANTIGÜEDAD EN EL KIOSCO<select id="incDays" onchange="incChange()"><option value="90">Menos de 90 días</option><option value="60">Menos de 60 días</option><option value="30">Menos de 30 días</option></select></label><label>FORMATO<select id="incFmt" onchange="incChange()"><option value="all">Todos</option><option value="Walmart">Walmart</option><option value="SBA">SBA</option><option value="Sam’s">Sam’s</option></select></label><label>ORDENAR<select id="incSort" onchange="incChange()"><option value="days">Antigüedad (menor a mayor)</option><option value="prio">Prioridad de push</option><option value="proj">Proyección (menor a mayor)</option><option value="avance">Avance (mayor a menor)</option><option value="actual">Colocación (mayor a menor)</option><option value="name">Tienda (A a Z)</option></select></label></div>
+ <div id="incSummary"></div>
+ <div class="kio-split"><div id="incList" class="kio-list"></div><div id="incDetail" class="kio-detail"></div></div>
+</div>
