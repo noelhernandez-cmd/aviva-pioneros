@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Vista de resultados «13 · Tarjetas Tácticas» (Tactical Weekly Report) en index.html.
+Uso: python3 tools/tarjetas/apply.py [index.html]
+Idempotente: si ya existen los marcadores TTR, solo reemplaza el script."""
+import sys,os,re
+here=os.path.dirname(os.path.abspath(__file__))
+idx=sys.argv[1] if len(sys.argv)>1 else os.path.join(here,'..','..','index.html')
+s=open(idx,encoding='utf-8').read()
+js=open(os.path.join(here,'ttr.js'),encoding='utf-8').read()
+css=open(os.path.join(here,'ttr.css'),encoding='utf-8').read()
+script='<script>'+js+'</script>'
+if '/*TTR_START*/' in s:
+    s=re.sub(r'<script>/\*TTR_START\*/.*?/\*TTR_END\*/\n?</script>',lambda m:script,s,flags=re.S)
+else:
+    i=s.index('<div id="metricTarjetasView"')
+    j=s.index('</section>',s.index('<section class="ttw" id="ttWeekly">'))+len('</section>')
+    k=s.index('</div>',j)+len('</div>')
+    blk=s[i:k]
+    a=blk.index('<style>');b=blk.index('</style>',a)+8
+    keep=blk[a:b]
+    new=('<div id="metricTarjetasView" class="metric-view" style="display:none">\n'
+     ' <div class="brain-head vac-head"><div class="brain-eyebrow">GESTIÓN COMERCIAL · RESULTADOS</div><h2>🃏 TARJETAS TÁCTICAS</h2><p>Tactical Weekly Report: qué está pasando con cada tarjeta, semana con semana, por formato y por kiosco.</p></div>\n'
+     +keep+'\n<style>'+css+'</style>\n'
+     '<section class="ttw" id="ttWeekly">\n'
+     ' <div class="ttw-head"><div><small>COMMERCIAL OPERATING SYSTEM · LUNES 9:15</small><h3>Tactical Weekly Report</h3><p>Impacto en solicitudes, desembolsos y venta, con el detalle de cada tarjeta. Datos de HubSpot.</p></div>\n'
+     ' <div class="ttw-ctrl"><label>Semana<select id="ttrWeek"></select></label><label>Tarjeta táctica<select id="ttrCard"></select></label><label>Formato<select id="ttrFmt"></select></label><label>Kiosco<select id="ttrKiosk"></select></label></div></div>\n'
+     ' <div id="ttrBody"></div>\n'
+     '</section>\n</div>')
+    s=s[:i]+new+s[k:]
+    old=re.search(r"if\(view==='tarjetas'\)\{try\{renderTarjetas\(\)\}.*?\}\}(?=\}\n)",s,re.S)
+    assert old,'no encuentro la rama tarjetas de setMetricView'
+    s=s[:old.start()]+"if(view==='tarjetas'){try{renderTTR()}catch(e){console.error(e)}}"+s[old.end():]
+    p=s.rfind('</body>')
+    s=s[:p]+script+'\n'+s[p:]
+open(idx,'w',encoding='utf-8').write(s)
+print('ok',len(s))

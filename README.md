@@ -623,3 +623,10 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - Se quitó la pestaña «14 · Cosecha»; Incubación pasa a ser la 14. Un enlace viejo a `cosecha` abre «13 · Tarjetas Tácticas».
 - El detalle de La Cosecha (`#ttwCosechaDetail`, con `#cosechaBody`) vive dentro del Tactical Weekly Report, justo después de «La Cosecha · últimas 3 semanas».
 - Nuevo filtro «Tarjeta táctica» (`#ttwFilter`) junto a la semana: muestra todo, solo La Cosecha o un lanzamiento (filtra las secciones con `data-ttf`, las filas de la tabla 02 y la vista 05). No cambia lo guardado.
+
+### Actualización 14/12/2026 · «13 · Tarjetas Tácticas» pasa a ser vista de resultados
+- Se quitó todo el contenido de capacitación de la pestaña (guía por formato, «Cómo nace un nuevo lanzamiento», 01 Portafolio, 02 Desempeño, 03 Deep dive, 04 Decisión y 05 Vista por lanzamiento). La guía sigue en la presentación de cada tarjeta.
+- La vista es solo el **Tactical Weekly Report**, con filtros de semana, tarjeta táctica, formato y kiosco (`tools/tarjetas/ttr.js`, `ttr.css`; se aplica con `python3 tools/tarjetas/apply.py`).
+- Secciones: **Impacto de la semana** (por formato, con desglose por kiosco que se muestra u oculta) y, para La Cosecha, indicadores, **semana con semana** (mismo día vs. recuperados, cancelados y stock, con la marca del lanzamiento oficial del 14/12 en `TTR_LAUNCH`), **¿cuánto tiempo tardamos en recuperarlo?** y la tabla **por kiosco**.
+- Se eliminaron duplicados: la tabla vieja «La Cosecha · últimas 3 semanas» (COSECHA_3S, al 7 dic) queda reemplazada por la semanal de COSECHA_SNAP. La semanal y la curva son el total de las 18 tiendas; los filtros aplican al impacto, a los indicadores y a la tabla por kiosco.
+- Si una tarjeta nueva tiene datos, se agrega a `TTR_CARDS` y su sección en `renderTTR`.
