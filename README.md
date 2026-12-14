@@ -656,3 +656,8 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - Se quitaron la matriz semanal, la curva acumulada y la tabla anterior por kiosco.
 - Datos: `tools/cosecha/weekly/deals.json` ([kiosco, creación, cierre en minutos epoch, estado D/C/X/P], sin datos de clientes), cargado como `TTR_CSD`.
 - **Colocación por semana** (en la tabla de La Cosecha): monto desembolsado cada semana por fecha de desembolso, en verde lo del mismo día y en amarillo lo recuperado otro día. `deals.json` ahora incluye el monto ([…, estado, monto]).
+
+### Actualización 14/12/2026 · Bienvenida y Recomendado separadas
+- Tres tarjetas en el filtro: **La Cosecha**, **Bienvenida** y **Recomendado** (arranque 16/12, revisión final 21/12). Configuración en `TTR_CFG`.
+- **Bienvenida** (referidos al desembolsar): desembolsos con al menos un referido con «Autorización promoción referido» = sí, y número de referidos autorizados. Datos en `tools/tarjetas/funnel/bien.tsv` (kiosco, semana, desembolsos, con referidos, referidos), cargados como `TTR_BIEN`; consulta agrupada por `autorizacion_promocion_referido_1/2`.
+- **Recomendado** (servicio postventa): solicitudes con fuente Recomendación o Referencia cliente (`TTR_REF`).

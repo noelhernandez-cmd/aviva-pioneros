@@ -30,6 +30,12 @@ fp=os.path.join(here,'funnel','ref.tsv')
 if os.path.exists(fp):
     for line in open(fp,encoding='utf-8'):
         k,w,n=line.split(); R['2026-'+w[:2]+'-'+w[2:]][k]+=int(n)
+B=collections.defaultdict(dict)
+fp=os.path.join(here,'funnel','bien.tsv')
+if os.path.exists(fp):
+    for line in open(fp,encoding='utf-8'):
+        k,w,a1,a2,a3=line.split(); B['2026-'+w[:2]+'-'+w[2:]][k]=[int(a1),int(a2),int(a3)]
+fun+='var TTR_BIEN='+json.dumps(dict(sorted(B.items())),separators=(',',':'))+';\n'
 fun+='var TTR_REF='+json.dumps({w:dict(v) for w,v in sorted(R.items())},separators=(',',':'))+';\n'
 fp=os.path.join(here,'..','cosecha','weekly','deals.json')
 if os.path.exists(fp):
