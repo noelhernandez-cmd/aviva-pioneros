@@ -8,6 +8,16 @@ idx=sys.argv[1] if len(sys.argv)>1 else os.path.join(here,'..','..','index.html'
 s=open(idx,encoding='utf-8').read()
 js=open(os.path.join(here,'ttr.js'),encoding='utf-8').read()
 css=open(os.path.join(here,'ttr.css'),encoding='utf-8').read()
+import json,collections
+F=collections.defaultdict(lambda:collections.defaultdict(lambda:[0,0,0]))
+for i,name in enumerate(['tot','rej','dis']):
+    fp=os.path.join(here,'funnel',name+'.tsv')
+    if not os.path.exists(fp): continue
+    for line in open(fp,encoding='utf-8'):
+        k,w,n=line.split()
+        F['2026-'+w[:2]+'-'+w[2:]][k][i]+=int(n)
+fun='var TTR_FUNNEL='+json.dumps({w:dict(v) for w,v in sorted(F.items())},separators=(',',':'))+';\n'
+js=js.replace('/*TTR_START*/','/*TTR_START*/\n'+fun,1)
 script='<script>'+js+'</script>'
 if '/*TTR_START*/' in s:
     s=re.sub(r'<script>/\*TTR_START\*/.*?/\*TTR_END\*/\n?</script>',lambda m:script,s,flags=re.S)
