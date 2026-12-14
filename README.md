@@ -640,3 +640,8 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - Nueva sección **¿Cómo evoluciona el embudo?** debajo de Impacto de la semana: tasa de aprobación y conversión por mes (desde junio) o por semana (desde el 5 oct), con la tabla de solicitudes, aprobados y desembolsados. Respeta los filtros de tarjeta, formato y kiosco. Datos por mes en `tools/tarjetas/funnel/month_{tot,rej,dis}.tsv` (mismas consultas que las semanales, con `DATE_TRUNC(createdate,'MONTH')`), cargados como `TTR_FUNNEL_M`.
 - La tabla **Por kiosco** de La Cosecha se ordena tocando cualquier encabezado (otra vez para invertir).
 - `apply.py` ahora también reemplaza el CSS de la vista (marcador `/*TTRCSS*/`).
+
+### Actualización 14/12/2026 · Tarjeta «Bienvenida y Recomendado»
+- Nueva tarjeta en el filtro del Tactical Weekly Report: arranque el 16/12/2026 en los mismos 18 kioscos, revisión final el 21/12/2026 (`TTR_LAUNCH`, `TTR_REVIEW`, `TTR_OFFICIAL`).
+- Mide solicitudes por recomendación: fuente (`source`) «Recomendación (Alguien que conozco me recomendó)» o «Referencia Cliente». Datos por kiosco y semana en `tools/tarjetas/funnel/ref.tsv`, cargados como `TTR_REF` (consulta: `SELECT kiosco, DATE_TRUNC(createdate,'WEEK'), source, COUNT(*)` con `source LIKE '%ecomend%' OR source LIKE '%eferencia%'`).
+- Secciones: indicadores antes/después del arranque, semana con semana y tabla por kiosco ordenable.

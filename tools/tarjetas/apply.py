@@ -25,6 +25,12 @@ for i,name in enumerate(['tot','rej','dis']):
         FM['2026-'+m][k][i]+=int(n)
 fun='var TTR_FUNNEL_M='+json.dumps({w:dict(v) for w,v in sorted(FM.items())},separators=(',',':'))+';\n'
 fun+='var TTR_FUNNEL='+json.dumps({w:dict(v) for w,v in sorted(F.items())},separators=(',',':'))+';\n'
+R=collections.defaultdict(lambda:collections.defaultdict(int))
+fp=os.path.join(here,'funnel','ref.tsv')
+if os.path.exists(fp):
+    for line in open(fp,encoding='utf-8'):
+        k,w,n=line.split(); R['2026-'+w[:2]+'-'+w[2:]][k]+=int(n)
+fun+='var TTR_REF='+json.dumps({w:dict(v) for w,v in sorted(R.items())},separators=(',',':'))+';\n'
 js=js.replace('/*TTR_START*/','/*TTR_START*/\n'+fun,1)
 script='<script>'+js+'</script>'
 if '/*TTR_START*/' in s:

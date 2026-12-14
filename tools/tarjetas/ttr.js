@@ -1,13 +1,15 @@
 /*TTR_START*/
 /* Tactical Weekly Report · vista de resultados de "13 · Tarjetas Tácticas".
    Filtros: semana, tarjeta táctica, formato y kiosco. Datos: HUBSPOT_DAILY_* (impacto) y COSECHA_SNAP (La Cosecha). */
-var TTR_LAUNCH={'La Cosecha':'2026-12-09'};
-var TTR_OFFICIAL={'La Cosecha':''};
-var TTR_CARDS=['La Cosecha'];
-var TTR={week:null,card:'',fmt:'',kiosk:'',showK:false,bound:false,evo:'mes',sort:{k:'stk',d:-1}};
+var TTR_BR='Bienvenida y Recomendado';
+var TTR_LAUNCH={'La Cosecha':'2026-12-09','Bienvenida y Recomendado':'2026-12-16'};
+var TTR_OFFICIAL={'La Cosecha':'','Bienvenida y Recomendado':''};
+var TTR_REVIEW={'Bienvenida y Recomendado':'2026-12-21'};
+var TTR_CARDS=['La Cosecha','Bienvenida y Recomendado'];
+var TTR={week:null,card:'',fmt:'',kiosk:'',showK:false,bound:false,evo:'mes',sort:{k:'stk',d:-1},sortB:{k:'r4',d:-1}};
 function ttrMoney(n){n=n||0;return Math.abs(n)>=1e6?'$'+(n/1e6).toFixed(2)+' M':'$'+Math.round(n).toLocaleString('es-MX')}
 function ttrK(n){n=n||0;return Math.abs(n)>=1e6?'$'+(n/1e6).toFixed(2)+' M':'$'+Math.round(n/1000).toLocaleString('es-MX')+' mil'}
-function ttrStores(){var codes=TTR.card==='La Cosecha'?COSECHA_SNAP.P.map(function(p){return p.code}):null;return STORE_MASTER.filter(function(z){return TTW_FMTS.indexOf(z[2])>=0&&(!TTR.fmt||z[2]===TTR.fmt)&&(!codes||codes.indexOf(z[0])>=0)})}
+function ttrStores(){var codes=TTR.card?COSECHA_SNAP.P.map(function(p){return p.code}):null;return STORE_MASTER.filter(function(z){return TTW_FMTS.indexOf(z[2])>=0&&(!TTR.fmt||z[2]===TTR.fmt)&&(!codes||codes.indexOf(z[0])>=0)})}
 function ttrScope(){var st=ttrStores();if(TTR.kiosk)st=st.filter(function(z){return z[0]===TTR.kiosk});return st}
 function ttrStats(mon,ids){var end=ttwAdd(mon,6),o={};ids.forEach(function(id){o[id]={req:0,cred:0,sales:0,kd:0}});
  Object.keys(HUBSPOT_DAILY_REQ).forEach(function(d){if(d<mon||d>end)return;var v=HUBSPOT_DAILY_REQ[d];ids.forEach(function(id){var x=+v[id]||0;if(x){o[id].req+=x;o[id].kd++}})});
@@ -54,6 +56,30 @@ function ttrEvo(){var st=ttrScope(),ids=st.map(function(z){return z[0]}),M=TTR.e
  var tb='<table class="ttw-table ttr-evo"><thead><tr>'+th+'</tr></thead><tbody>'+row('Solicitudes',function(d){return d.tot.toLocaleString('es-MX')})+row('Aprobados',function(d){return d.apr.toLocaleString('es-MX')})+row('Tasa de aprobación',function(d){return pct(d.ta)},1)+row('Desembolsados',function(d){return d.dis.toLocaleString('es-MX')})+row('Conversión',function(d){return pct(d.cv)},1)+'</tbody></table>';
  var tg='<div class="ttr-seg" role="group" aria-label="Periodo"><button type="button" data-ttr-evo="mes" aria-pressed="'+M+'">Por mes</button><button type="button" data-ttr-evo="semana" aria-pressed="'+!M+'">Por semana</button></div>';
  return '<div class="ttw-sec"><div class="ttr-evohead"><h4>¿Cómo evoluciona el embudo?</h4>'+tg+'</div><div class="ttr-legend"><span><i style="background:#8a9a94"></i>Tasa de aprobación</span><span><i style="background:#026149"></i>Conversión (desembolsados ÷ aprobados)</span></div>'+svg+'<div class="ttw-scroll">'+tb+'</div><p class="tt-src">'+(st.length===1?ttEsc(st[0][4]):ids.length+' kioscos')+' según los filtros. Cada '+(M?'mes':'semana')+' cuenta las solicitudes creadas en ese periodo y lo que pasó con ellas al '+ttEsc(String(HUBSPOT_EXPORT_AT))+'. El último punto (hueco, línea punteada) es el más reciente: sus solicitudes todavía pueden desembolsarse, así que su conversión puede subir.'+(M?'':' La semana elegida arriba va resaltada.')+'</p></div>'}
+function ttrDay(iso){var M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],d=new Date(iso+'T12:00:00');return d.getDate()+' '+M[d.getMonth()]}
+function ttrBR(){var C=TTR_BR,L=TTR_LAUNCH[C],RV=TTR_REVIEW[C],st=ttrScope().filter(function(z){return COSECHA_SNAP.P.some(function(p){return p.code===z[0]})}),ids=st.map(function(z){return z[0]}),exp=String(HUBSPOT_EXPORT_AT).slice(0,10),RF=(typeof TTR_REF!=='undefined'?TTR_REF:{}),TF=(typeof TTR_FUNNEL!=='undefined'?TTR_FUNNEL:{});
+ var LW=ttwAdd(L,-((new Date(L+'T12:00:00').getDay()+6)%7)),started=exp>=L;
+ var weeks=Object.keys(TF).sort().filter(function(k){return k<=exp});
+ var sumW=function(src,k,id){var W=src[k]||{},x=W[id];return x==null?0:(typeof x==='number'?x:x[0])};
+ var W=weeks.map(function(k){var t=0,r=0;ids.forEach(function(id){t+=sumW(TF,k,id);r+=sumW(RF,k,id)});return {k:k,t:t,r:r,p:t?r/t*100:null,post:k>=LW,part:ttwAdd(k,6)>=exp}});
+ var pre=W.filter(function(w){return !w.post}).slice(-4),preR=pre.reduce(function(a,w){return a+w.r},0),preT=pre.reduce(function(a,w){return a+w.t},0),post=W.filter(function(w){return w.post}),postR=post.reduce(function(a,w){return a+w.r},0),postT=post.reduce(function(a,w){return a+w.t},0);
+ var k=function(cls,b,t){return '<div class="cs-kpi '+cls+'"><b>'+b+'</b><span>'+t+'</span></div>'};
+ var head='<div class="ttr-card"><h3>🤝 Bienvenida y Recomendado</h3><span class="ttr-pill">Arranque: '+ttEsc(ttrDay(L))+' en '+COSECHA_SNAP.P.length+' kioscos</span><span class="ttr-pill" style="background:#eef4f2;color:#5B6E68">Revisión final: '+ttEsc(ttrDay(RV))+'</span><span class="ttr-pill" style="background:#eef4f2;color:#5B6E68">Lanzamiento oficial: '+(TTR_OFFICIAL[C]?ttEsc(ttrDay(TTR_OFFICIAL[C])):'por definir')+'</span><span class="ttr-meta">'+(st.length===1?ttEsc(st[0][4]):ids.length+' kioscos')+' · HubSpot al '+ttEsc(String(HUBSPOT_EXPORT_AT))+'</span></div>';
+ var kp='<div class="cs-kpis">'+k('mid',(pre.length?(preR/pre.length).toFixed(1):'—'),'Solicitudes por recomendación a la semana, promedio de las 4 semanas antes del arranque')+k('mid',(preT?(preR/preT*100).toFixed(1)+'%':'—'),'De cada 100 solicitudes, cuántas llegan por recomendación (antes del arranque)')+k(started?(postR?'ok':'bad'):'mid',started?String(postR):'—',started?'Solicitudes por recomendación desde el arranque':'Desde el arranque: empieza a contar el '+ttEsc(ttrDay(L)))+k(started?'ok':'mid',started&&postT?(postR/postT*100).toFixed(1)+'%':'—',started?'% por recomendación desde el arranque':'% por recomendación desde el arranque')+'</div>';
+ var mx=Math.max.apply(null,W.map(function(w){return w.p||0}).concat([1])),drew=false,rows='';
+ W.forEach(function(w){if(!drew&&w.post){rows+='<tr class="ttr-launch"><td colspan="5">▶ Arranque en los '+COSECHA_SNAP.P.length+' kioscos · '+ttEsc(ttrDay(L))+' (revisión final '+ttEsc(ttrDay(RV))+')</td></tr>';drew=true}
+  rows+='<tr'+(w.post?' class="ttr-post"':'')+'><td><b>'+ttEsc(ttwLabel(w.k).replace(' al ','–'))+'</b>'+(w.part?'<br><small style="color:#5B6E68">en curso</small>':'')+'</td><td class="n">'+w.t.toLocaleString('es-MX')+'</td><td class="n"><b>'+w.r+'</b></td><td class="n"><b>'+(w.p==null?'—':w.p.toFixed(1)+'%')+'</b></td><td style="width:28%"><div class="ttr-bar"><span style="width:'+(w.p?w.p/mx*100:0)+'%"></span></div></td></tr>'});
+ if(!drew)rows+='<tr class="ttr-launch"><td colspan="5">▶ Arranque el '+ttEsc(ttrDay(L))+' en los '+COSECHA_SNAP.P.length+' kioscos · revisión final '+ttEsc(ttrDay(RV))+'</td></tr>';
+ var sem='<div class="ttw-sec"><h4>Semana con semana: ¿cuántos llegan recomendados?</h4><div class="ttw-scroll"><table class="ttw-table"><thead><tr><th>Semana</th><th class="n">Solicitudes</th><th class="n">Por recomendación</th><th class="n">% por recomendación</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="tt-src">Por recomendación = solicitudes cuya fuente en HubSpot es «Recomendación (alguien que conozco me recomendó)» o «Referencia cliente». Solo cuenta si el promotor captura la fuente: el cliente que llega con la tarjeta de presentación de un embajador se registra como Recomendación, no como Walk-In.</p></div>';
+ var r4from=ttwAdd(LW,-28),SB=TTR.sortB;
+ var K=st.map(function(z){var o={z:z,r4:0,t4:0,rp:0,tp:0};weeks.forEach(function(w){var r=sumW(RF,w,z[0]),t=sumW(TF,w,z[0]);if(w>=r4from&&w<LW){o.r4+=r;o.t4+=t}if(w>=LW){o.rp+=r;o.tp+=t}});o.p4=o.t4?o.r4/o.t4*100:null;o.pp=o.tp?o.rp/o.tp*100:null;return o});
+ var KF={store:function(o){return o.z[4]},r4:function(o){return o.r4},p4:function(o){return o.p4},rp:function(o){return o.rp},pp:function(o){return o.pp}},kf=KF[SB.k]||KF.r4;
+ K.sort(function(a,b){var va=kf(a),vb=kf(b);if(va==null&&vb==null)return 0;if(va==null)return 1;if(vb==null)return -1;if(typeof va==='string')return SB.d*va.localeCompare(vb);return SB.d*(va-vb)||b.r4-a.r4});
+ var sh=function(kk,lab,n){var on=SB.k===kk;return '<th class="'+(n?'n ':'')+'ttr-sort'+(on?' on':'')+'" aria-sort="'+(on?(SB.d<0?'descending':'ascending'):'none')+'"><button type="button" data-ttr-sortb="'+kk+'">'+lab+'<span>'+(on?(SB.d<0?'▼':'▲'):'↕')+'</span></button></th>'};
+ var pc=function(v){return v==null?'—':v.toFixed(1)+'%'};
+ var tr=K.map(function(o){var z=o.z;return '<tr><td style="min-width:230px"><b>'+ttEsc(z[4])+'</b><br><small style="color:#5B6E68">'+ttEsc(TT_LABEL[z[2]]+' · '+z[0]+(z[6]?' · '+z[6]:''))+'</small></td><td class="n"><b>'+o.r4+'</b></td><td class="n">'+pc(o.p4)+'</td><td class="n"><b>'+(started?o.rp:'—')+'</b></td><td class="n">'+(started?pc(o.pp):'—')+'</td></tr>'}).join('');
+ var tab='<div class="ttw-sec"><h4>Por kiosco</h4><div class="ttw-scroll"><table class="ttw-table"><thead><tr>'+sh('store','Kiosco · embajador')+sh('r4','Recomendados · 4 sem. antes',1)+sh('p4','% antes',1)+sh('rp','Recomendados desde el arranque',1)+sh('pp','% desde el arranque',1)+'</tr></thead><tbody>'+tr+'</tbody></table></div><p class="tt-src">Toca un encabezado para ordenar; otra vez para invertir. «4 sem. antes» = '+ttEsc(ttwLabel(r4from).split(' al ')[0])+' al '+ttEsc(ttrDay(ttwAdd(LW,-1)))+'.</p></div>';
+ return '<div class="ttw-sec ttr-cardsec">'+head+kp+'</div>'+sem+tab}
 function ttrWeekStart(l){var M={Nov:10,Dec:11,Jan:0,Oct:9},p=l.split('–')[0].trim().split(' ');return ttwIso(new Date(2026,M[p[1]],+p[0],12))}
 function ttrWeekLabel(l){var M={Nov:'nov',Dec:'dic',Oct:'oct',Jan:'ene'},p=l.split('–').map(function(x){x=x.trim().split(' ');return [x[0],M[x[1]]||x[1]]});return p[0][1]===p[1][1]?p[0][0]+'–'+p[1][0]+' '+p[1][1]:p[0][0]+' '+p[0][1]+'–'+p[1][0]+' '+p[1][1]}
 function ttrCosecha(){var S=COSECHA_SNAP,P=S.P.filter(function(p){return (!TTR.fmt||p.fmt===TTR.fmt)&&(!TTR.kiosk||p.code===TTR.kiosk)}),L=TTR_LAUNCH['La Cosecha'],filt=!!(TTR.fmt||TTR.kiosk);
@@ -87,9 +113,9 @@ function ttrFill(){var w=document.getElementById('ttrWeek'),c=document.getElemen
  var st=ttrStores().slice().sort(function(a,b){return TTW_FMTS.indexOf(a[2])-TTW_FMTS.indexOf(b[2])||a[4].localeCompare(b[4])});if(TTR.kiosk&&!st.some(function(z){return z[0]===TTR.kiosk}))TTR.kiosk='';
  k.innerHTML='<option value="">Todos los kioscos ('+st.length+')</option>'+st.map(function(z){return '<option value="'+z[0]+'"'+(z[0]===TTR.kiosk?' selected':'')+'>'+ttEsc(z[4]+' · '+(TTR.fmt?'':TT_LABEL[z[2]].replace(' Aurrera','').replace(' Club','')+' · ')+z[0])+'</option>'}).join('')}
 function renderTTR(){var box=document.getElementById('ttrBody');if(!box)return;ttrFill();
- var html=ttrImpact()+ttrEvo();if(!TTR.card||TTR.card==='La Cosecha')html+=ttrCosecha();box.innerHTML=html;
+ var html=ttrImpact()+ttrEvo();if(!TTR.card||TTR.card==='La Cosecha')html+=ttrCosecha();if(!TTR.card||TTR.card===TTR_BR)html+=ttrBR();box.innerHTML=html;
  if(!TTR.bound){TTR.bound=true;var root=document.getElementById('ttWeekly');
   root.addEventListener('change',function(e){var id=e.target.id;if(id==='ttrWeek')TTR.week=e.target.value;else if(id==='ttrCard')TTR.card=e.target.value;else if(id==='ttrFmt'){TTR.fmt=e.target.value;TTR.kiosk=''}else if(id==='ttrKiosk')TTR.kiosk=e.target.value;else return;renderTTR()});
-  root.addEventListener('click',function(e){if(!e.target.closest)return;var b=e.target.closest('[data-ttr-toggle]'),v=e.target.closest('[data-ttr-evo]'),o=e.target.closest('[data-ttr-sort]');
-   if(b){TTR.showK=!TTR.showK;renderTTR()}else if(v){TTR.evo=v.getAttribute('data-ttr-evo');renderTTR()}else if(o){var k=o.getAttribute('data-ttr-sort');if(TTR.sort.k===k)TTR.sort.d=-TTR.sort.d;else TTR.sort={k:k,d:k==='store'?1:-1};renderTTR()}})}}
+  root.addEventListener('click',function(e){if(!e.target.closest)return;var b=e.target.closest('[data-ttr-toggle]'),v=e.target.closest('[data-ttr-evo]'),o=e.target.closest('[data-ttr-sort]'),ob=e.target.closest('[data-ttr-sortb]');
+   if(b){TTR.showK=!TTR.showK;renderTTR()}else if(v){TTR.evo=v.getAttribute('data-ttr-evo');renderTTR()}else if(o){var k=o.getAttribute('data-ttr-sort');if(TTR.sort.k===k)TTR.sort.d=-TTR.sort.d;else TTR.sort={k:k,d:k==='store'?1:-1};renderTTR()}else if(ob){var kb=ob.getAttribute('data-ttr-sortb');if(TTR.sortB.k===kb)TTR.sortB.d=-TTR.sortB.d;else TTR.sortB={k:kb,d:kb==='store'?1:-1};renderTTR()}})}}
 /*TTR_END*/
