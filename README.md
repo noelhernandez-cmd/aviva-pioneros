@@ -661,3 +661,4 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - Tres tarjetas en el filtro: **La Cosecha**, **Bienvenida** y **Recomendado** (arranque 16/12, revisión final 21/12). Configuración en `TTR_CFG`.
 - **Bienvenida** (referidos al desembolsar): desembolsos con al menos un referido con «Autorización promoción referido» = sí, y número de referidos autorizados. Datos en `tools/tarjetas/funnel/bien.tsv` (kiosco, semana, desembolsos, con referidos, referidos), cargados como `TTR_BIEN`; consulta agrupada por `autorizacion_promocion_referido_1/2`.
 - **Recomendado** (servicio postventa): solicitudes con fuente Recomendación o Referencia cliente (`TTR_REF`).
+- La Cosecha: la tabla por formato y kiosco se cambió por **tarjetas por kiosco** (recuperados de cuántos, %, barra recuperados/pendientes/cancelados), agrupadas por formato y con selector «Ordenar».
