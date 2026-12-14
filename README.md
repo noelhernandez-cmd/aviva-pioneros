@@ -663,3 +663,4 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - **Recomendado** (servicio postventa): solicitudes con fuente Recomendación o Referencia cliente (`TTR_REF`).
 - La Cosecha: la tabla por formato y kiosco se cambió por **tarjetas por kiosco** (recuperados de cuántos, %, barra recuperados/pendientes/cancelados), agrupadas por formato y con selector «Ordenar».
 - La Cosecha: selector **Últimos 30 días | Diciembre | Noviembre** (`TTR.csWin`). En cada tarjeta: «Puede recuperar» (pendientes, con monto), ⏰ vencen en ≤7 días (23 a 30 días desde la aprobación) y «con +30 días» (pendientes en HubSpot que ya pasaron el plazo).
+- La Cosecha (versión actual): sin selector de periodo. Indicadores y tarjetas muestran **Nov y Dic** (aprobados no desembolsados el mismo día → recuperados, por mes de aprobación), **Puede recuperar** (pendientes desde el 1 nov, con ⏰ vencen en ≤7 días y «con +30 días»), cancelados y la **fecha de corte**.
