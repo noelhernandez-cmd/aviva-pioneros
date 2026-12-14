@@ -650,3 +650,8 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - Impacto de la semana y la gráfica de evolución ya no muestran la tasa de aprobación: solo conversión (desembolsados ÷ aprobados).
 - **La Cosecha · ¿a cuántos recuperamos?** es ahora una matriz: filas por formato que se despliegan en kioscos, columnas por semana (se desliza), celda = recuperados y % de los pendientes de la semana; última columna, pendientes hoy.
 - Datos: `tools/cosecha/weekly/deals.tsv` (kiosco, fecha de creación, fecha de cierre, etapa, monto; sin datos de clientes) de los 18 kioscos desde el 1 nov. `build.py` genera `rec_weekly.json`, que `apply.py` carga como `TTR_RECW`.
+
+### Actualización 14/12/2026 · La Cosecha más directa
+- La sección queda en tres partes: (1) últimos 30 días: aprobados sin desembolso el mismo día, recuperados, pendientes y cancelados, por formato y kiosco (ordenable) con los recuperados por semana; (2) ¿cuánto tardan en regresar?: mediana y promedio en horas/días, distribución por días y "si no ha regresado después de 1/3/7/14 días, cuántos regresan".
+- Se quitaron la matriz semanal, la curva acumulada y la tabla anterior por kiosco.
+- Datos: `tools/cosecha/weekly/deals.json` ([kiosco, creación, cierre en minutos epoch, estado D/C/X/P], sin datos de clientes), cargado como `TTR_CSD`.

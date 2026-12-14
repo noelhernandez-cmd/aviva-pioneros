@@ -31,9 +31,9 @@ if os.path.exists(fp):
     for line in open(fp,encoding='utf-8'):
         k,w,n=line.split(); R['2026-'+w[:2]+'-'+w[2:]][k]+=int(n)
 fun+='var TTR_REF='+json.dumps({w:dict(v) for w,v in sorted(R.items())},separators=(',',':'))+';\n'
-fp=os.path.join(here,'..','cosecha','weekly','rec_weekly.json')
+fp=os.path.join(here,'..','cosecha','weekly','deals.json')
 if os.path.exists(fp):
-    fun+='var TTR_RECW='+open(fp,encoding='utf-8').read().strip()+';\n'
+    fun+='var TTR_CSD='+open(fp,encoding='utf-8').read().strip()+';\n'
 js=js.replace('/*TTR_START*/','/*TTR_START*/\n'+fun,1)
 script='<script>'+js+'</script>'
 if '/*TTR_START*/' in s:
