@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Inserta o refresca la vista «14 · Cosecha» en index.html.
+"""Inserta o refresca el detalle de La Cosecha dentro del Tactical Weekly Report (13 · Tarjetas Tácticas).
+Desde el 14/12/2026 ya no es una pestaña propia: vive en #ttWeekly y se muestra con el filtro por tarjeta.
 Uso: python3 tools/cosecha/apply.py [index.html] [cosecha_snapshot.json]
 Idempotente: si ya existen los marcadores, solo reemplaza el bloque del script y el snapshot."""
 import sys,re,json,os
@@ -15,19 +16,12 @@ script='<script>/*COSECHA_START*/\nconst COSECHA_SNAP='+json.dumps(S,ensure_asci
 if '/*COSECHA_START*/' in s:
     s=re.sub(r'<script>/\*COSECHA_START\*/.*?/\*COSECHA_END\*/</script>',lambda m:script,s,flags=re.S)
 else:
-    btn='<button type="button" data-metric-view="tarjetas">13 · Tarjetas Tácticas</button>'
-    assert btn in s,'no encuentro el botón 13'
-    s=s.replace(btn,btn+'<button type="button" data-metric-view="cosecha">14 · Cosecha</button>',1)
+    anchor='<div id="ttWeeklyBody"></div>\n'
+    assert s.count(anchor)==1,'no encuentro el Tactical Weekly Report'
+    s=s.replace(anchor,anchor+' '+html.strip()+'\n',1)
     q='<div id="metricQualityView" class="metric-view"'
     assert s.count(q)==1
-    s=s.replace(q,'<style>/*COSECHA_CSS*/'+css+'</style>\n'+html+'\n'+q,1)
-    old="'quality','kioscos','tarjetas'].forEach"
-    assert s.count(old)==1
-    s=s.replace(old,"'quality','kioscos','tarjetas','cosecha'].forEach",1)
-    old="if(view==='tarjetas'){try{renderTarjetas()}"
-    assert s.count(old)==1
-    s=s.replace(old,"if(view==='cosecha'){try{renderCosecha()}catch(e){console.error(e)}}"+old,1)
-    assert s.count('</body>')>=1
+    s=s.replace(q,'<style>/*COSECHA_CSS*/'+css+'</style>\n'+q,1)
     k=s.rfind('</body>')
     s=s[:k]+script+'\n'+s[k:]
 open(idx,'w',encoding='utf-8').write(s)

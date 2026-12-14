@@ -618,3 +618,8 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 
 ## 7/12/2026 · Los Pinos Zaragoza (0408) cubierta
 - Ingresa **Lucero Pérez López** el 06/12/2026 (primer día en tienda). Vacante desde el 12/11 (baja de Esteban Huerta). Se agrega a `coverageOverrides` (`startDate 2026-12-06`), `STORE_MASTER` y `AVIVA_TEAM_CHANGES`; `metricCoverageState` ya no la marca vacante desde diciembre (noviembre sigue como vacante). Días vacante: 24.
+
+### Actualización 14/12/2026 · La Cosecha dentro de Tarjetas Tácticas
+- Se quitó la pestaña «14 · Cosecha»; Incubación pasa a ser la 14. Un enlace viejo a `cosecha` abre «13 · Tarjetas Tácticas».
+- El detalle de La Cosecha (`#ttwCosechaDetail`, con `#cosechaBody`) vive dentro del Tactical Weekly Report, justo después de «La Cosecha · últimas 3 semanas».
+- Nuevo filtro «Tarjeta táctica» (`#ttwFilter`) junto a la semana: muestra todo, solo La Cosecha o un lanzamiento (filtra las secciones con `data-ttf`, las filas de la tabla 02 y la vista 05). No cambia lo guardado.
