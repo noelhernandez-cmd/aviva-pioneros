@@ -655,3 +655,4 @@ Replica el dashboard "Aviva tu Compra · Pioneros" (y sus vistas SBA, Walmart y 
 - La sección queda en tres partes: (1) últimos 30 días: aprobados sin desembolso el mismo día, recuperados, pendientes y cancelados, por formato y kiosco (ordenable) con los recuperados por semana; (2) ¿cuánto tardan en regresar?: mediana y promedio en horas/días, distribución por días y "si no ha regresado después de 1/3/7/14 días, cuántos regresan".
 - Se quitaron la matriz semanal, la curva acumulada y la tabla anterior por kiosco.
 - Datos: `tools/cosecha/weekly/deals.json` ([kiosco, creación, cierre en minutos epoch, estado D/C/X/P], sin datos de clientes), cargado como `TTR_CSD`.
+- **Colocación por semana** (en la tabla de La Cosecha): monto desembolsado cada semana por fecha de desembolso, en verde lo del mismo día y en amarillo lo recuperado otro día. `deals.json` ahora incluye el monto ([…, estado, monto]).
