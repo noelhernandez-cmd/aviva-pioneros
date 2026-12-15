@@ -3268,6 +3268,14 @@ function coverageSnapshotCurrent(fmt){var rows=STORE_MASTER.filter(function(x){r
 .mv-subnav button:hover{background:#dff0e8}
 .mv-subnav button.on{background:#0b7a5a;color:#fff}
 .mv-subnav button[hidden]{display:none!important}
+/*SIDEORDER*/
+.side>.brand{order:0}.side>.bubble{order:1}
+.side>.workspace-switch{display:contents}
+.workspace-switch button[data-workspace="metrics"]{order:2;margin:16px 2px 8px}
+.side>.sidebar-metric-tabs{order:3;margin-top:4px}
+.workspace-switch button[data-workspace="insumos"]{order:4;margin:6px 2px 8px}
+.side>nav{order:5}
+.side>.side-foot{order:6}
 </style><script>(function(){if(typeof renderRiskResults==="function"){var a=renderRiskResults;window.renderRiskResults=renderRiskResults=function(){var r=a.apply(this,arguments);try{renderStoreEvolution()}catch(e){console.error(e)}return r}}if(typeof renderRecognitions==="function"){var b=renderRecognitions;window.renderRecognitions=renderRecognitions=function(){var r=b.apply(this,arguments);try{renderComms()}catch(e){console.error(e)}return r}}})();</script>
 <script>
 /* ===== Recuperación Calidad =====
