@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <circle cx="500" cy="500" r="500" fill="#AFF3CC"/>
+  <g fill="#064638">
+    <!-- mano saludando, inclinada -->
+    <g transform="rotate(-14 500 560)">
+      <rect x="352" y="250" width="68" height="300" rx="34"/>
+      <rect x="432" y="200" width="68" height="340" rx="34"/>
+      <rect x="512" y="215" width="68" height="330" rx="34"/>
+      <rect x="592" y="265" width="64" height="290" rx="32"/>
+      <path d="M352 470 h304 v120 c0 110 -70 190 -170 190 h-10 c-80 0 -124 -40 -124 -120 z"/>
+      <rect x="336" y="400" width="74" height="260" rx="37" transform="rotate(-38 373 640)"/>
+    </g>
+    <!-- lineas de saludo -->
+    <path d="M250 300 q-40 60 -10 140" fill="none" stroke="#064638" stroke-width="34" stroke-linecap="round"/>
+    <path d="M178 270 q-62 100 -16 220" fill="none" stroke="#064638" stroke-width="34" stroke-linecap="round"/>
+  </g>
+  <!-- detalles mint en la palma -->
+  
+  <!-- destello amarillo -->
+  <path d="M770 150 L796 228 L874 254 L796 280 L770 358 L744 280 L666 254 L744 228 Z" fill="#F5B700"/>
+  <path d="M830 400 L842 436 L878 448 L842 460 L830 496 L818 460 L782 448 L818 436 Z" fill="#F5B700"/>
+</svg>

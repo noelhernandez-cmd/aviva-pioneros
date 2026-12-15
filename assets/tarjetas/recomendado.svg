@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <circle cx="500" cy="500" r="500" fill="#AFF3CC"/>
+  <!-- burbuja trasera -->
+  <path d="M520 250 h230 a90 90 0 0 1 90 90 v130 a90 90 0 0 1 -90 90 h-40 l10 80 l-95 -80 h-105 a90 90 0 0 1 -90 -90 v-130 a90 90 0 0 1 90 -90 z" fill="none" stroke="#064638" stroke-width="40" stroke-linejoin="round"/>
+  <!-- burbuja frontal -->
+  <path d="M250 380 h270 a95 95 0 0 1 95 95 v150 a95 95 0 0 1 -95 95 h-150 l-120 95 l18 -95 h-18 a95 95 0 0 1 -95 -95 v-150 a95 95 0 0 1 95 -95 z" fill="#064638"/>
+  <!-- corazón -->
+  <path d="M385 690 C300 630 262 590 262 545 C262 507 292 480 328 480 C352 480 372 492 385 512 C398 492 418 480 442 480 C478 480 508 507 508 545 C508 590 470 630 385 690 Z" fill="#AFF3CC"/>
+  <!-- puntos en burbuja trasera -->
+  <circle cx="680" cy="405" r="20" fill="#064638"/><circle cx="745" cy="405" r="20" fill="#064638"/>
+  <!-- destello amarillo -->
+  <path d="M240 160 L264 232 L336 256 L264 280 L240 352 L216 280 L144 256 L216 232 Z" fill="#F5B700"/>
+  <path d="M880 150 L891 183 L924 194 L891 205 L880 238 L869 205 L836 194 L869 183 Z" fill="#F5B700"/>
+</svg>
