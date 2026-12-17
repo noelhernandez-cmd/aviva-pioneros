@@ -1826,7 +1826,7 @@ const SPECIAL_KIOSK_MANUAL={}; // Perote ya se registra con el kiosco #0496 en H
 function specialSales(id,iso){var h=+((HUBSPOT_DAILY_SALES[iso]||{})[id]||0),m=((SPECIAL_KIOSK_MANUAL[id]||{}).sales||{})[iso];return h||(+m||0)}
 function specialSalesTotal(id){var m=(SPECIAL_KIOSK_MANUAL[id]||{}).sales||{},t=0;Object.keys(m).forEach(function(d){t+=+m[d]||0});return t}
 function isSpecialKiosk(id){return !!SPECIAL_KIOSKS[id]&&metricMonthKey()<'2026-12'}
-function renderPowerUpHoS(){var el=document.getElementById('powerUpPanel');if(!el)return;var id='0496',sp=SPECIAL_KIOSKS[id],x=STORE_MASTER.find(function(z){return z[0]===id});if(!x){el.innerHTML='';return}
+function renderPowerUpHoS(){var el=document.getElementById('powerUpPanel');if(!el)return;el.innerHTML='';el.style.display='none';return;var id='0496',sp=SPECIAL_KIOSKS[id],x=STORE_MASTER.find(function(z){return z[0]===id});if(!x){el.innerHTML='';return}
  var mv=function(v){return '$'+Math.round(v).toLocaleString('es-MX')},days=[],d=new Date(sp.start+'T12:00:00'),lastR=String(HUBSPOT_REQ_EXPORT_AT).slice(0,10),lastS=String(HUBSPOT_EXPORT_AT).slice(0,10),last=lastR>lastS?lastR:lastS;
  while(d.toISOString().slice(0,10)<=last){var iso=d.toISOString().slice(0,10);if(!isRestDay(d))days.push(iso);d.setDate(d.getDate()+1)}
  var row=function(iso){return {d:iso,r:+((HUBSPOT_DAILY_REQ[iso]||{})[id]||0),c:+((HUBSPOT_DAILY_CREDITS[iso]||{})[id]||0),s:specialSales(id,iso)}},rows=days.map(row),full=rows.filter(function(z){return z.d<'2026-11-16'}),n=Math.max(1,full.length);
